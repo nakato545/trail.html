@@ -1,0 +1,90 @@
+<index html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>RGB 実験</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: black;
+    }
+    #display {
+      flex-grow: 1;
+      width: 100%;
+      height: 100%;
+      transition: background-color 0.5s;
+    }
+    #buttons {
+      position: fixed;
+      bottom: 10px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="display"></div>
+  <div id="buttons">
+    <button id="btn-red">赤</button>
+    <button id="btn-green">緑</button>
+    <button id="btn-blue">青</button>
+    <button id="btn-cyan">シアン</button>
+    <button id="btn-magenta">マゼンタ</button>
+    <button id="btn-yellow">イエロー</button>
+    <button id="btn-white">白</button>
+    <button id="btn-auto">連続</button>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+    let autoInterval = null;
+
+    const setColor = (color) => {
+      clearInterval(autoInterval); // 自動変化を止める
+      display.style.backgroundColor = color;
+    };
+
+    document.getElementById('btn-red').onclick = () => setColor('rgb(255,0,0)');
+    document.getElementById('btn-green').onclick = () => setColor('rgb(0,255,0)');
+    document.getElementById('btn-blue').onclick = () => setColor('rgb(0,0,255)');
+    document.getElementById('btn-cyan').onclick = () => setColor('rgb(0,255,255)');
+    document.getElementById('btn-magenta').onclick = () => setColor('rgb(255,0,255)');
+    document.getElementById('btn-yellow').onclick = () => setColor('rgb(255,255,0)');
+    document.getElementById('btn-white').onclick = () => setColor('rgb(255,255,255)');
+
+    // 連続変化
+    document.getElementById('btn-auto').onclick = () => {
+      clearInterval(autoInterval);
+      let r = 255, g = 0, b = 0;
+      let dr = -1, dg = 1, db = 0; // R→G→B の変化方向
+
+      autoInterval = setInterval(() => {
+        r += dr;
+        g += dg;
+        b += db;
+
+        if (r === 255 && g === 0 && b === 0) { dr = -1; dg = 1; db = 0; } // 赤→黄→緑
+        if (r === 0 && g === 255 && b === 0) { dr = 0; dg = -1; db = 1; } // 緑→シアン→青
+        if (r === 0 && g === 0 && b === 255) { dr = 1; dg = 0; db = -1; } // 青→マゼンタ→赤
+
+        display.style.backgroundColor = `rgb(${r},${g},${b})`;
+      }, 10); // 数字を小さくすると色変化が速くなる
+    };
+  </script>
+</body>
+</html>
